@@ -200,10 +200,10 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 
 - 目录锚点改为 HTML `<h2 id="toc-…">`，GitHub / Cursor 预览均可跳转
 
-### 2026-11-27
+### 2026-11-26
 
-- 目录锚点改为 HTML `<h2 id="toc-…">`，GitHub / Cursor 预览均可跳转
-
+- 收录 `batch-family`（跨 ERP/MES/小程序/网页/上位机的整族批量改）
+- 口令：`批量改`、`批量改此处`；单点：`单独改`、`单量修改`
 ### 2026-11-23
 
 - 收录 `night-self-check`、`author-skill`
