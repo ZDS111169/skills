@@ -6,15 +6,11 @@
 </p>
 
 <p align="center">
-  <a href="#toc-skills">已收录</a>
-  ·
-  <a href="#toc-install">安装</a>
-  ·
-  <a href="#toc-agents">多 Agent</a>
-  ·
-  <a href="#toc-usage">怎么用</a>
-  ·
-  <a href="#toc-contribute">贡献</a>
+  <a href="#-已收录">已收录</a> ·
+  <a href="#-安装">安装</a> ·
+  <a href="#-多-agent-适配">多 Agent</a> ·
+  <a href="#-怎么用">怎么用</a> ·
+  <a href="#-自己加一个">贡献</a>
 </p>
 
 ---
@@ -23,7 +19,7 @@
 
 [Agent Skills](https://agentskills.io/home) 的定义是：一种轻量、开放的格式，用来给 AI 代理扩展专门知识和工作流程。
 
-原文：Agent Skills are a lightweight, open format for extending AI agent capabilities with specialized knowledge and workflows。
+原文：Agent Skills are a lightweight, open format for extending AI agent capabilities with specialized knowledge and workflows.
 
 官方对它怎么起作用的说明是：把流程性知识，以及公司、团队、个人的上下文，打包成可移植、可版本管理的文件夹，代理按需加载。一个技能就是这样一个文件夹。其中必须有 `SKILL.md`（名称、何时使用、具体步骤），需要时再带上 `scripts/`（可执行脚本）、`references/`（说明）和 `assets/`（模板或图片）。Cursor 的挂载方式见 [Cursor Skills](https://cursor.com/docs/skills)。
 
@@ -42,7 +38,7 @@
 
 ---
 
-<h2 id="toc-skills">已收录</h2>
+## 已收录
 
 | Skill | 一句话 | 推荐口令 | 斜杠  |
 | --- | --- | --- | --- |
@@ -51,6 +47,7 @@
 | **night-self-check** | 下班后的分档检查。脚本在该夹的 `scripts/`。默认 19:10 至次日 07:40 | `夜间自检`、`晚上自检`、`下班自检` | `/night-self-check` |
 | **author-skill** | 按规范新做一个技能夹，并更新本 README | `按规范做技能` / `写一个 skill` | `/author-skill` |
 | **batch-family** | 同构界面/模块整族改；ERP·MES·小程序·网页·上位机通用 | `批量改` / `批量改此处`；单点用 `单独改` | `/batch-family` |
+| **change-test-md** | 改完先自检，再生成分优先级测试 MD，并于右侧打开 | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
 
 ```text
 .
@@ -71,17 +68,23 @@
 │   ├── SKILL.md
 │   └── references/
 │       └── layout.md         # 只在决定目录和字段时读
-└── batch-family/
+├── batch-family/
+│   ├── SKILL.md
+│   └── references/
+│       └── families.md       # 归族样例，拿不准时再读
+└── change-test-md/
     ├── SKILL.md
+    ├── assets/
+    │   └── checklist-template.md
     └── references/
-        └── families.md       # 归族样例，拿不准时再读
+        └── format.md
 ```
 
 每增加一个技能，都要改本文件的「已收录」、上面的目录树和文末更新日志。技能夹内不另放 README。
 
 ---
 
-<h2 id="toc-install">安装</h2>
+## 安装
 
 ### 方式 A · 一键（GitHub CLI）
 
@@ -121,7 +124,7 @@ gh skill install ZDS111169/skills --all --agent cursor --scope user
 
 ---
 
-<h2 id="toc-agents">多 Agent 适配</h2>
+## 多 Agent 适配
 
 同一套 `SKILL.md`；差别只在**落盘目录**。
 
@@ -169,19 +172,19 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 
 ---
 
-<h2 id="toc-usage">怎么用</h2>
+## 怎么用
 
 | 场景  | 做法  |
 | --- | --- |
-| 手动挂上 | 聊天里输入 `/stormx`、`/5w2h`、`/night-self-check`、`/author-skill`、`/batch-family` |
-| 口令  | 用上表里的整句。夜间检查请说「夜间自检」「晚上自检」或「下班自检」。整族改说「批量改」或「批量改此处」；单点说「单独改」或「单量修改」 |
+| 手动挂上 | 聊天里输入 `/stormx`、`/5w2h`、`/night-self-check`、`/author-skill`、`/batch-family`、`/change-test-md` |
+| 口令  | 用上表里的整句。夜间检查请说「夜间自检」「晚上自检」或「下班自检」。整族改说「批量改」或「批量改此处」；单点说「单独改」或「单量修改」。出测试单说「生成测试md」「于右侧打开」「测试项清单」 |
 | 改完 skill | 新开对话；仍不生效再重启客户端 |
 
-`stormx`、`5w2h` 设了 `disable-model-invocation: true`，闲聊不会自动挂上，用斜杠或口令。`night-self-check`、`author-skill`、`batch-family` 靠上面的窄口令命中。
+`stormx`、`5w2h` 设了 `disable-model-invocation: true`，闲聊不会自动挂上，用斜杠或口令。`night-self-check`、`author-skill`、`batch-family`、`change-test-md` 靠上面的窄口令命中。
 
 ---
 
-<h2 id="toc-contribute">自己加一个</h2>
+## 自己加一个
 
 按 `/author-skill` 做。要点：
 
@@ -196,14 +199,16 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 
 ## 更新日志
 
-### 2026-11-30
+### 2026-12-10
 
-- 目录锚点改为 HTML `<h2 id="toc-…">`，GitHub / Cursor 预览均可跳转
+- 收录 `change-test-md`（改完自检 → 分优先级测试 MD → 于右侧打开）
+- 口令：`生成测试md`、`生成测试项`、`测试项清单`、`右侧打开`、`于右侧打开`、`本轮测试`、`改完出测试单`
 
 ### 2026-11-26
 
 - 收录 `batch-family`（跨 ERP/MES/小程序/网页/上位机的整族批量改）
 - 口令：`批量改`、`批量改此处`；单点：`单独改`、`单量修改`
+
 ### 2026-11-23
 
 - 收录 `night-self-check`、`author-skill`
