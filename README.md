@@ -6,11 +6,11 @@
 </p>
 
 <p align="center">
-  <a href="#-已收录">已收录</a> ·
-  <a href="#-安装">安装</a> ·
-  <a href="#-多-agent-适配">多 Agent</a> ·
-  <a href="#-怎么用">怎么用</a> ·
-  <a href="#-自己加一个">贡献</a>
+  <a href="#toc-skills">已收录</a> ·
+  <a href="#toc-install">安装</a> ·
+  <a href="#toc-agents">多 Agent</a> ·
+  <a href="#toc-usage">怎么用</a> ·
+  <a href="#toc-contribute">贡献</a>
 </p>
 
 ---
@@ -38,7 +38,7 @@
 
 ---
 
-## 已收录
+<h2 id="toc-skills">已收录</h2>
 
 | Skill | 一句话 | 推荐口令 | 斜杠  |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@
 
 ---
 
-## 安装
+<h2 id="toc-install">安装</h2>
 
 ### 方式 A · 一键（GitHub CLI）
 
@@ -124,7 +124,7 @@ gh skill install ZDS111169/skills --all --agent cursor --scope user
 
 ---
 
-## 多 Agent 适配
+<h2 id="toc-agents">多 Agent 适配</h2>
 
 同一套 `SKILL.md`；差别只在**落盘目录**。
 
@@ -172,7 +172,7 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 
 ---
 
-## 怎么用
+<h2 id="toc-usage">怎么用</h2>
 
 | 场景  | 做法  |
 | --- | --- |
@@ -184,7 +184,7 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 
 ---
 
-## 自己加一个
+<h2 id="toc-contribute">自己加一个</h2>
 
 按 `/author-skill` 做。要点：
 
@@ -203,6 +203,8 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 
 - 收录 `change-test-md`（改完自检 → 分优先级测试 MD → 于右侧打开）
 - 口令：`生成测试md`、`生成测试项`、`测试项清单`、`右侧打开`、`于右侧打开`、`本轮测试`、`改完出测试单`
+- 更新 `change-test-md`：企业规范命名 + 测试项默认用表格呈现
+- 修复 README 顶栏 TOC：恢复稳定锚点 `toc-skills` / `toc-install` / `toc-agents` / `toc-usage` / `toc-contribute`
 - 更新 `night-self-check` 默认时段：18:40 起（下班后）→ 次日 08:20 汇总，08:30 前结束（上班前）
 
 ### 2026-11-26
