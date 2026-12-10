@@ -1,4 +1,4 @@
-﻿# Register the demo-time night slots as Windows tasks. Does not start a chat loop.
+# Register the demo-time night slots as Windows tasks. Does not start a chat loop.
 $ErrorActionPreference = 'Stop'
 $skill = Split-Path $PSScriptRoot -Parent
 $run = Join-Path $PSScriptRoot 'run-slot.ps1'
@@ -28,4 +28,4 @@ foreach ($slot in $schedule.slots) {
   $info = Get-ScheduledTaskInfo -TaskName $name
   Write-Host ("{0}  {1}  next {2}" -f $name, $slot.at, $info.NextRunTime)
 }
-Write-Host 'installed. default times are the demo times in schedule.json'
+Write-Host 'installed. default times are after-work / before-work slots in schedule.json'

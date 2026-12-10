@@ -44,7 +44,7 @@
 | --- | --- | --- | --- |
 | **stormx** | 改造版 STORM：五视角调研 → 矛盾图谱 → 简报 → 评审 → 学习链（非斯坦福原版） | `用STORMX方式研究【主题】` | `/stormx` |
 | **5w2h** | 5W2H 把问题 / 立项说清楚，输出可执行陈述 | `用5W2H分析【主题】` | `/5w2h` |
-| **night-self-check** | 下班后的分档检查。脚本在该夹的 `scripts/`。默认 19:10 至次日 07:40 | `夜间自检`、`晚上自检`、`下班自检` | `/night-self-check` |
+| **night-self-check** | 下班后的分档检查。脚本在该夹的 `scripts/`。默认 18:40 至次日 08:20（08:30 前结束） | `夜间自检`、`晚上自检`、`下班自检` | `/night-self-check` |
 | **author-skill** | 按规范新做一个技能夹，并更新本 README | `按规范做技能` / `写一个 skill` | `/author-skill` |
 | **batch-family** | 同构界面/模块整族改；ERP·MES·小程序·网页·上位机通用 | `批量改` / `批量改此处`；单点用 `单独改` | `/batch-family` |
 | **change-test-md** | 改完先自检，再生成分优先级测试 MD，并于右侧打开 | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
@@ -203,6 +203,7 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 
 - 收录 `change-test-md`（改完自检 → 分优先级测试 MD → 于右侧打开）
 - 口令：`生成测试md`、`生成测试项`、`测试项清单`、`右侧打开`、`于右侧打开`、`本轮测试`、`改完出测试单`
+- 更新 `night-self-check` 默认时段：18:40 起（下班后）→ 次日 08:20 汇总，08:30 前结束（上班前）
 
 ### 2026-11-26
 

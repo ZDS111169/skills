@@ -1,4 +1,4 @@
-﻿# One night-check slot. Read-only. No chat, no pack, no proxy change.
+# One night-check slot. Read-only. No chat, no pack, no proxy change.
 param(
   [Parameter(Mandatory = $true)][string]$Slot
 )
@@ -225,7 +225,7 @@ $sheet = @()
 $sheet += '# 夜间自检结果'
 $sheet += ''
 $sheet += ('最近一档：' + $when + '  ' + $title)
-$sheet += '这是夜班中途结果。07:40 的汇总档会把当天痕迹收成一份。进度清单没有改。'
+$sheet += '这是夜班中途结果。08:20 的汇总档会把当天痕迹收成一份。进度清单没有改。'
 $sheet += ''
 $sheet += $block
 [IO.File]::WriteAllText($result, ($sheet -join "`r`n"), [Text.UTF8Encoding]::new($false))
