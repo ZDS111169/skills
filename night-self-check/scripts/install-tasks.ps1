@@ -1,4 +1,4 @@
-# Register the demo-time night slots as Windows tasks. Does not start a chat loop.
+# Register after-work / before-work night slots as Windows tasks. Does not start a chat loop.
 $ErrorActionPreference = 'Stop'
 $skill = Split-Path $PSScriptRoot -Parent
 $run = Join-Path $PSScriptRoot 'run-slot.ps1'
@@ -7,9 +7,9 @@ if (-not (Test-Path $run)) { throw "missing $run" }
 if (-not (Test-Path $schedulePath)) { throw "missing $schedulePath" }
 $schedule = Get-Content $schedulePath -Raw -Encoding UTF8 | ConvertFrom-Json
 $root = [string]$schedule.repoRoot
-if (-not $root -or -not (Test-Path $root)) { throw 'schedule.json 的 repoRoot 不存在' }
+if (-not $root -or -not (Test-Path $root)) { throw 'schedule.json repoRoot missing or path not found' }
 
-$old = Get-ScheduledTask -TaskName 'TongxuNightCheck' -EA SilentlyContinue
+$old = Get-ScheduledTask -TaskName 'TongxuNightCheck' -ErrorAction SilentlyContinue
 if ($old) {
   Disable-ScheduledTask -TaskName 'TongxuNightCheck' | Out-Null
   Write-Host 'disabled old TongxuNightCheck (20:00 single run)'
