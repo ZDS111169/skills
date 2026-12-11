@@ -38,9 +38,8 @@
 姊妹仓（Rules）：[`ZDS111169/rules`](https://github.com/ZDS111169/rules)
 
 > **重要声明（请先读）**  
-> 1. **Skills 与 Rules 分仓**：本仓只放 Skill；常驻规则在 [`ZDS111169/rules`](https://github.com/ZDS111169/rules)。  
-> 2. **配套关系见下表「与 Rules 配套」**；改配套时两边 README 都要改。  
-> 3. **`change-test-md`**：适用范围包括但不限于 ERP/MES 等产品仓；**触发口令不含「ERP」「MES」**（口令仍是「生成测试md」等）。
+> 1. **Skills 与 Rules 分仓**：本仓只放 Skill；常驻规则在 [`ZDS111169/rules`](https://github.com/ZDS111169/rules)（公开库）。  
+> 2. **配套关系见下表**；改配套时两边 README 都要改。
 
 ---
 
@@ -53,16 +52,16 @@
 | **night-self-check** | 下班后的分档检查。脚本在该夹的 `scripts/`。默认 18:40 至次日 08:20（08:30 前结束） | `夜间自检`、`晚上自检`、`下班自检` | `/night-self-check` |
 | **author-skill** | 按规范新做一个技能夹，并更新本 README | `按规范做技能` / `写一个 skill` | `/author-skill` |
 | **batch-family** | 同构界面/模块整族改；ERP·MES·小程序·网页·上位机通用 | `批量改` / `批量改此处`；单点用 `单独改` | `/batch-family` |
-| **change-test-md** | 改完先自检 → 企业命名测试 MD → 右侧打开。**适用范围**含 ERP/MES/小程序等；**触发词**仅「生成测试md」等 | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
-| **session-handoff** | 半满/收工时写交接 MD，提醒新开，并给出可复制绝对路径 | `会话交接` / `准备新开` / `半满续聊` | `/session-handoff` |
+| **change-test-md** | 改完先自检，再生成测试 MD 并于右侧打开 | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
+| **session-handoff** | 上下文约 50%–70% 自动写交接并提醒新开，文末给可复制路径 | 自动；也可说 `会话交接` / `准备新开` | `/session-handoff` |
 
 ### 与 Rules 配套（重要）
 
 | Skill | 配套 Rule（在 rules 仓） | 说明 |
 | --- | --- | --- |
-| **session-handoff** | `context-half-new-chat`（user + cursor-global） | Rule 提醒半满新开；本 Skill 写交接并给出绝对路径 |
-| **batch-family** | `user/02-batch-family.md` | Rule 定口令；本 Skill 执行整族改 |
-| **change-test-md** | `user/01-shougong-zijian.md`（可选衔接） | 收工自检后常接出测试单；产品名不是触发词 |
+| **session-handoff** | `context-half-new-chat`（user + cursor-global） | 约 60% 写检查点交接；文末给交接与待打开 md 的绝对路径 |
+| **batch-family** | `user/02-batch-family.md` | 整族改 |
+| **change-test-md** | `user/01-shougong-zijian.md`（可选衔接） | 收工自检后出测试单 |
 
 ```text
 .
@@ -200,7 +199,7 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 | 改完 skill | 新开对话；仍不生效再重启客户端 |
 | Rules | 见姊妹仓 [`ZDS111169/rules`](https://github.com/ZDS111169/rules)；拷回本机后生效 |
 
-`stormx`、`5w2h` 设了 `disable-model-invocation: true`，闲聊不会自动挂上，用斜杠或口令。`night-self-check`、`author-skill`、`batch-family`、`change-test-md`、`session-handoff` 靠上面的窄口令命中。
+`stormx`、`5w2h` 设了 `disable-model-invocation: true`，闲聊不会自动挂上，用斜杠或口令。`night-self-check`、`author-skill`、`batch-family`、`change-test-md` 靠窄口令命中。`session-handoff` 在上下文约一半时自动执行，也可用 `/session-handoff`。
 
 ---
 
@@ -224,7 +223,8 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 - 收录 `session-handoff`（会话交接 + 提醒新开 + 可复制绝对路径）
 - **Rules 拆出独立仓** [`ZDS111169/rules`](https://github.com/ZDS111169/rules)；本仓删除 `rules/` 目录
 - 两边 README 增加「与 Skills/Rules 配套」重要声明
-- 更正 `change-test-md`：ERP/MES 等是**适用范围**，不是触发词；触发仍为「生成测试md」等
+- `session-handoff`：上下文约 50%–70%（建议约 60%）自动写检查点交接；文末同时给出待打开 md 的绝对路径
+- Rules 仓改为公开：https://github.com/ZDS111169/rules
 
 ### 2026-12-10
 
