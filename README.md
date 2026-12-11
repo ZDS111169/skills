@@ -53,13 +53,13 @@
 | **author-skill** | 按规范新做一个技能夹，并更新本 README | `按规范做技能` / `写一个 skill` | `/author-skill` |
 | **batch-family** | 同构界面/模块整族改；ERP·MES·小程序·网页·上位机通用 | `批量改` / `批量改此处`；单点用 `单独改` | `/batch-family` |
 | **change-test-md** | 改完先自检，再生成测试 MD 并于右侧打开 | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
-| **session-handoff** | 上下文约 50%–70% 自动写交接并提醒新开，文末给可复制路径 | 自动；也可说 `会话交接` / `准备新开` | `/session-handoff` |
+| **session-handoff** | 50%–70%（约 60%）写交接给收工块；超过 70% 必须特别提醒新开；低于 50% 不出。百分比靠用户级 hook 估算 | 自动；也可说 `会话交接` / `准备新开` | `/session-handoff` |
 
 ### 与 Rules 配套（重要）
 
 | Skill | 配套 Rule（在 rules 仓） | 说明 |
 | --- | --- | --- |
-| **session-handoff** | `context-half-new-chat`（user + cursor-global） | 约 60% 写检查点交接；文末给交接与待打开 md 的绝对路径 |
+| **session-handoff** | `context-half-new-chat`（user + cursor-global） | 50%–70%（约 60%）提醒并给收工块；超过 70% 必须特别提醒新开。收工块：已完成 / 未完成 / 验收 + 绝对路径 |
 | **batch-family** | `user/02-batch-family.md` | 整族改 |
 | **change-test-md** | `user/01-shougong-zijian.md`（可选衔接） | 收工自检后出测试单 |
 
@@ -94,8 +94,11 @@
 │       └── format.md
 └── session-handoff/
     ├── SKILL.md
+    ├── scripts/
+    │   └── context-guard.js    # 用户级 hook：估算上下文并发提醒
     └── assets/
-        └── handoff-template.md
+        ├── handoff-template.md
+        └── hooks.json          # 拷到 ~/.cursor/hooks.json
 ```
 
 每增加一个技能，都要改本文件的「已收录」、上面的目录树和文末更新日志。技能夹内不另放 README。
@@ -199,7 +202,7 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 | 改完 skill | 新开对话；仍不生效再重启客户端 |
 | Rules | 见姊妹仓 [`ZDS111169/rules`](https://github.com/ZDS111169/rules)；拷回本机后生效 |
 
-`stormx`、`5w2h` 设了 `disable-model-invocation: true`，闲聊不会自动挂上，用斜杠或口令。`night-self-check`、`author-skill`、`batch-family`、`change-test-md` 靠窄口令命中。`session-handoff` 在上下文约一半时自动执行，也可用 `/session-handoff`。
+`stormx`、`5w2h` 设了 `disable-model-invocation: true`，闲聊不会自动挂上，用斜杠或口令。`night-self-check`、`author-skill`、`batch-family`、`change-test-md` 靠窄口令命中。`session-handoff` 在 50%–70%（约 60%）时执行；超过 70% 必须特别提醒新开。也可用 `/session-handoff`。
 
 ---
 
@@ -223,7 +226,8 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 - 收录 `session-handoff`（会话交接 + 提醒新开 + 可复制绝对路径）
 - **Rules 拆出独立仓** [`ZDS111169/rules`](https://github.com/ZDS111169/rules)；本仓删除 `rules/` 目录
 - 两边 README 增加「与 Skills/Rules 配套」重要声明
-- `session-handoff`：上下文约 50%–70%（建议约 60%）自动写检查点交接；文末同时给出待打开 md 的绝对路径
+- `session-handoff`：50%–70%（约 60%）写交接并给收工块；超过 70% 必须特别提醒新开窗口（已完成 / 未完成 / 验收 + 绝对路径）；低于 50% 不出收工块
+- `session-handoff`：新增用户级 hook `scripts/context-guard.js` + `assets/hooks.json`。Agent 看不到上下文百分比，由 hook 估算并注入或自动补发「[上下文提醒]」；压缩前显示真实百分比
 - Rules 仓改为公开：https://github.com/ZDS111169/rules
 
 ### 2026-12-10

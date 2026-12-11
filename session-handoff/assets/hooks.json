@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "hooks": {
+    "postToolUse": [{ "command": "node hooks/context-guard.js", "timeout": 5 }],
+    "afterAgentResponse": [{ "command": "node hooks/context-guard.js", "timeout": 5 }],
+    "stop": [{ "command": "node hooks/context-guard.js", "timeout": 5, "loop_limit": 2 }],
+    "preCompact": [{ "command": "node hooks/context-guard.js", "timeout": 5 }]
+  }
+}
