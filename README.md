@@ -34,7 +34,13 @@
 
 规范没有写死个数。每个技能的名字和 description 每轮都会被看到，所以宜少而准。建议大约 20 个，不要超过 50。再多就合并，或把不常用的改成只能用 `/名字` 调用。
 
-仓库：`ZDS111169/skills`
+仓库：`ZDS111169/skills`  
+姊妹仓（Rules）：[`ZDS111169/rules`](https://github.com/ZDS111169/rules)
+
+> **重要声明（请先读）**  
+> 1. **Skills 与 Rules 分仓**：本仓只放 Skill；常驻规则在 [`ZDS111169/rules`](https://github.com/ZDS111169/rules)。  
+> 2. **配套关系见下表「与 Rules 配套」**；改配套时两边 README 都要改。  
+> 3. **`change-test-md`**：适用范围包括但不限于 ERP/MES 等产品仓；**触发口令不含「ERP」「MES」**（口令仍是「生成测试md」等）。
 
 ---
 
@@ -47,13 +53,20 @@
 | **night-self-check** | 下班后的分档检查。脚本在该夹的 `scripts/`。默认 18:40 至次日 08:20（08:30 前结束） | `夜间自检`、`晚上自检`、`下班自检` | `/night-self-check` |
 | **author-skill** | 按规范新做一个技能夹，并更新本 README | `按规范做技能` / `写一个 skill` | `/author-skill` |
 | **batch-family** | 同构界面/模块整族改；ERP·MES·小程序·网页·上位机通用 | `批量改` / `批量改此处`；单点用 `单独改` | `/batch-family` |
-| **change-test-md** | 改完先自检，再生成可点击勾选、企业命名的分优先级测试 MD，并于右侧打开（ERP/MES/小程序等均可） | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
+| **change-test-md** | 改完先自检 → 企业命名测试 MD → 右侧打开。**适用范围**含 ERP/MES/小程序等；**触发词**仅「生成测试md」等 | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
 | **session-handoff** | 半满/收工时写交接 MD，提醒新开，并给出可复制绝对路径 | `会话交接` / `准备新开` / `半满续聊` | `/session-handoff` |
+
+### 与 Rules 配套（重要）
+
+| Skill | 配套 Rule（在 rules 仓） | 说明 |
+| --- | --- | --- |
+| **session-handoff** | `context-half-new-chat`（user + cursor-global） | Rule 提醒半满新开；本 Skill 写交接并给出绝对路径 |
+| **batch-family** | `user/02-batch-family.md` | Rule 定口令；本 Skill 执行整族改 |
+| **change-test-md** | `user/01-shougong-zijian.md`（可选衔接） | 收工自检后常接出测试单；产品名不是触发词 |
 
 ```text
 .
-├── README.md                 # 仓库总说明
-├── rules/                    # Rules 备份（user / cursor-global / projects）
+├── README.md                 # 仓库总说明（Rules 在姊妹仓，不在本树）
 ├── stormx/
 │   ├── SKILL.md
 │   └── references/
@@ -185,7 +198,7 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 | 手动挂上 | 聊天里输入 `/stormx`、`/5w2h`、`/night-self-check`、`/author-skill`、`/batch-family`、`/change-test-md`、`/session-handoff` |
 | 口令  | 用上表里的整句。夜间检查请说「夜间自检」「晚上自检」或「下班自检」。整族改说「批量改」或「批量改此处」；单点说「单独改」或「单量修改」。出测试单说「生成测试md」「于右侧打开」「测试项清单」。半满交接说「会话交接」「准备新开」「半满续聊」 |
 | 改完 skill | 新开对话；仍不生效再重启客户端 |
-| Rules 备份 | 见仓库 `rules/`；拷回本机对应目录后生效（详见 `rules/README.md`） |
+| Rules | 见姊妹仓 [`ZDS111169/rules`](https://github.com/ZDS111169/rules)；拷回本机后生效 |
 
 `stormx`、`5w2h` 设了 `disable-model-invocation: true`，闲聊不会自动挂上，用斜杠或口令。`night-self-check`、`author-skill`、`batch-family`、`change-test-md`、`session-handoff` 靠上面的窄口令命中。
 
@@ -209,9 +222,9 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 ### 2026-12-11
 
 - 收录 `session-handoff`（会话交接 + 提醒新开 + 可复制绝对路径）
-- 新增轻量 Rule「上下文半满与新开对话」（User Rules + `~/.cursor/rules/context-half-new-chat.mdc`）
-- 仓库新增 `rules/`：备份 User Rules、全局 `.mdc`、MES/ERP 项目规则
-- 更新 `change-test-md`：明确关键词触发，**包括但不限于 ERP/MES**（小程序/网页等同样适用）
+- **Rules 拆出独立仓** [`ZDS111169/rules`](https://github.com/ZDS111169/rules)；本仓删除 `rules/` 目录
+- 两边 README 增加「与 Skills/Rules 配套」重要声明
+- 更正 `change-test-md`：ERP/MES 等是**适用范围**，不是触发词；触发仍为「生成测试md」等
 
 ### 2026-12-10
 
