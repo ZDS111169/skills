@@ -1,0 +1,16 @@
+---
+description: 通序 ERP 固定端口，禁止改口导致浏览器打不开
+alwaysApply: true
+---
+
+# ERP 固定端口（铁律）
+
+- 前端：**永远 3000** → `http://127.0.0.1:3000/user/login`
+- 后端：**永远 9999** → `http://127.0.0.1:9999/jshERP-boot/`
+- **禁止**把前端改到 3001/3080/13000/8899 等；**禁止**把后端改到 8080/19999/9080 等。
+- 端口被占用：结束占用进程或提示用户关掉冲突程序，**不要换端口**。
+- 不要设置/依赖 `CHENGXU_FRONTEND_PORT`、`CHENGXU_BACKEND_PORT` 去改口。
+- `vue.config.js` 的 history 回退**禁止** `disableDotRule: true`，也**禁止**把 `htmlAcceptHeaders` 设成含 `*/*` 的兜底；否则 `/app.js` 会变成 HTML，登录页一直「正在加载系统」。
+- 验收：`http://127.0.0.1:3000/app.js` 的 Content-Type 必须是 javascript；`/user/login` 用浏览器打开（GET）。`curl -I`（HEAD）可能 404，可忽略。
+- 系统代理指向本机端口但该端口已死时，跑计划任务 `FixDeadSystemProxy`（脚本在 `%USERPROFILE%\.cursor\scripts\`），不要随手改成别的代理。
+- 演示静态站用其它端口（如 8899），**不要动 ERP 的 3000/9999**。

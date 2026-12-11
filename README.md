@@ -47,11 +47,13 @@
 | **night-self-check** | 下班后的分档检查。脚本在该夹的 `scripts/`。默认 18:40 至次日 08:20（08:30 前结束） | `夜间自检`、`晚上自检`、`下班自检` | `/night-self-check` |
 | **author-skill** | 按规范新做一个技能夹，并更新本 README | `按规范做技能` / `写一个 skill` | `/author-skill` |
 | **batch-family** | 同构界面/模块整族改；ERP·MES·小程序·网页·上位机通用 | `批量改` / `批量改此处`；单点用 `单独改` | `/batch-family` |
-| **change-test-md** | 改完先自检，再生成可点击勾选、企业命名的分优先级测试 MD，并于右侧打开 | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
+| **change-test-md** | 改完先自检，再生成可点击勾选、企业命名的分优先级测试 MD，并于右侧打开（ERP/MES/小程序等均可） | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
+| **session-handoff** | 半满/收工时写交接 MD，提醒新开，并给出可复制绝对路径 | `会话交接` / `准备新开` / `半满续聊` | `/session-handoff` |
 
 ```text
 .
-├── README.md                 # 仓库只有这一份总说明
+├── README.md                 # 仓库总说明
+├── rules/                    # Rules 备份（user / cursor-global / projects）
 ├── stormx/
 │   ├── SKILL.md
 │   └── references/
@@ -61,23 +63,27 @@
 │   ├── SKILL.md
 │   ├── schedule.json
 │   ├── accepted.txt
-│   └── scripts/              # 计划任务执行的就是这里的 ps1
+│   └── scripts/
 │       ├── install-tasks.ps1
 │       └── run-slot.ps1
 ├── author-skill/
 │   ├── SKILL.md
 │   └── references/
-│       └── layout.md         # 只在决定目录和字段时读
+│       └── layout.md
 ├── batch-family/
 │   ├── SKILL.md
 │   └── references/
-│       └── families.md       # 归族样例，拿不准时再读
-└── change-test-md/
+│       └── families.md
+├── change-test-md/
+│   ├── SKILL.md
+│   ├── assets/
+│   │   └── checklist-template.md
+│   └── references/
+│       └── format.md
+└── session-handoff/
     ├── SKILL.md
-    ├── assets/
-    │   └── checklist-template.md
-    └── references/
-        └── format.md
+    └── assets/
+        └── handoff-template.md
 ```
 
 每增加一个技能，都要改本文件的「已收录」、上面的目录树和文末更新日志。技能夹内不另放 README。
@@ -176,11 +182,12 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 
 | 场景  | 做法  |
 | --- | --- |
-| 手动挂上 | 聊天里输入 `/stormx`、`/5w2h`、`/night-self-check`、`/author-skill`、`/batch-family`、`/change-test-md` |
-| 口令  | 用上表里的整句。夜间检查请说「夜间自检」「晚上自检」或「下班自检」。整族改说「批量改」或「批量改此处」；单点说「单独改」或「单量修改」。出测试单说「生成测试md」「于右侧打开」「测试项清单」 |
+| 手动挂上 | 聊天里输入 `/stormx`、`/5w2h`、`/night-self-check`、`/author-skill`、`/batch-family`、`/change-test-md`、`/session-handoff` |
+| 口令  | 用上表里的整句。夜间检查请说「夜间自检」「晚上自检」或「下班自检」。整族改说「批量改」或「批量改此处」；单点说「单独改」或「单量修改」。出测试单说「生成测试md」「于右侧打开」「测试项清单」。半满交接说「会话交接」「准备新开」「半满续聊」 |
 | 改完 skill | 新开对话；仍不生效再重启客户端 |
+| Rules 备份 | 见仓库 `rules/`；拷回本机对应目录后生效（详见 `rules/README.md`） |
 
-`stormx`、`5w2h` 设了 `disable-model-invocation: true`，闲聊不会自动挂上，用斜杠或口令。`night-self-check`、`author-skill`、`batch-family`、`change-test-md` 靠上面的窄口令命中。
+`stormx`、`5w2h` 设了 `disable-model-invocation: true`，闲聊不会自动挂上，用斜杠或口令。`night-self-check`、`author-skill`、`batch-family`、`change-test-md`、`session-handoff` 靠上面的窄口令命中。
 
 ---
 
@@ -198,6 +205,13 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 ---
 
 ## 更新日志
+
+### 2026-12-11
+
+- 收录 `session-handoff`（会话交接 + 提醒新开 + 可复制绝对路径）
+- 新增轻量 Rule「上下文半满与新开对话」（User Rules + `~/.cursor/rules/context-half-new-chat.mdc`）
+- 仓库新增 `rules/`：备份 User Rules、全局 `.mdc`、MES/ERP 项目规则
+- 更新 `change-test-md`：明确关键词触发，**包括但不限于 ERP/MES**（小程序/网页等同样适用）
 
 ### 2026-12-10
 
