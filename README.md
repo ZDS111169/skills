@@ -223,6 +223,7 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 
 ### 2026-12-12
 
+- `session-handoff`：提醒前的进度与结论必须写入交接 md 并尽量右侧打开；新窗口读 md 续做，不重新推演整段旧对话
 - `change-test-md`：`## 说明` 必须放在全部待测项之后、「本轮测试完成后的工作进度」之前（禁止文首）
 - `change-test-md`：测试项**名称**必须与程序条目全称一致，禁止简写；「如何测试验收」「预计效果」必须具体可执行、可观察
 
