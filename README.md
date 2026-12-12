@@ -52,7 +52,7 @@
 | **night-self-check** | 下班后的分档检查。脚本在该夹的 `scripts/`。默认 18:40 至次日 08:20（08:30 前结束） | `夜间自检`、`晚上自检`、`下班自检` | `/night-self-check` |
 | **author-skill** | 按规范新做一个技能夹，并更新本 README | `按规范做技能` / `写一个 skill` | `/author-skill` |
 | **batch-family** | 同构界面/模块整族改；ERP·MES·小程序·网页·上位机通用 | `批量改` / `批量改此处`；单点用 `单独改` | `/batch-family` |
-| **change-test-md** | 改完先自检，再生成测试 MD 并于右侧打开 | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
+| **change-test-md** | 改完先自检，再生成测试 MD 并于右侧打开；名称对齐程序全称、验收具体 | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
 | **session-handoff** | 50%–70%（约 60%）写交接给收工块；超过 70% 必须特别提醒新开；低于 50% 不出。百分比靠用户级 hook 估算 | 自动；也可说 `会话交接` / `准备新开` | `/session-handoff` |
 
 ### 与 Rules 配套（重要）
@@ -220,6 +220,10 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 ---
 
 ## 更新日志
+
+### 2026-12-12
+
+- `change-test-md`：测试项**名称**必须与程序条目全称一致，禁止简写；「如何测试验收」「预计效果」必须具体可执行、可观察
 
 ### 2026-12-11
 
