@@ -59,7 +59,7 @@
 
 | Skill | 配套 Rule（在 rules 仓） | 说明 |
 | --- | --- | --- |
-| **session-handoff** | `context-half-new-chat`（user + cursor-global） | 50%–70%（约 60%）提醒并给收工块；超过 70% 必须特别提醒新开。收工块：已完成 / 未完成 / 验收 + 绝对路径 |
+| **session-handoff** | `cursor-global/context-half-new-chat.mdc`（不要再贴 user/04） | 半满规则只留这一份；步骤在本技能 |
 | **batch-family** | `user/02-batch-family.md` | 整族改 |
 | **change-test-md** | `user/01-shougong-zijian.md`（可选衔接） | 收工自检后出测试单 |
 
@@ -223,6 +223,7 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 
 ### 2026-12-12
 
+- 技能 description 只留触发词；百分比、测试项全称、整族步骤留在正文，减少每轮注入
 - `session-handoff`：提醒前的进度与结论必须写入交接 md 并尽量右侧打开；新窗口读 md 续做，不重新推演整段旧对话
 - `change-test-md`：`## 说明` 必须放在全部待测项之后、「本轮测试完成后的工作进度」之前（禁止文首）
 - `change-test-md`：测试项**名称**必须与程序条目全称一致，禁止简写；「如何测试验收」「预计效果」必须具体可执行、可观察
