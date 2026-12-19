@@ -43,7 +43,9 @@ Agent 自己看不到上下文百分比。百分比由用户级 hook `context-gu
 
 ## 安装 hook（每台机一次）
 
-完整步骤与验收见 [references/install.md](references/install.md)。最短路径：
+完整步骤与验收见 [references/install.md](references/install.md)。**优先让用户把安装口令丢给 Agent**；脚本/手工是备选。落点：用户级（见仓库 `references/placement.md`），不要只装进某一个业务仓。
+
+备选本机命令：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.cursor\skills\session-handoff\scripts\install-hook.ps1"

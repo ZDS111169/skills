@@ -72,6 +72,8 @@
 ```text
 .
 ├── README.md
+├── references/
+│   └── placement.md          # 用户级 vs 项目级；安装先丢给 Agent
 ├── stormx/
 ├── 5w2h/
 ├── night-self-check/
@@ -101,49 +103,50 @@
 
 <h2 id="toc-install">安装</h2>
 
-### 方式 A · 一键（GitHub CLI）
+**落点怎么选、为何不要全塞进每个业务仓**：见 [references/placement.md](references/placement.md)。
+
+**安装优先级（skill 与 hook 相同）**：① 丢给 Agent → ② `gh skill install` → ③ 手动复制。
+
+### 方式 1 · 丢给 Agent（推荐）
+
+在对话里直接说，例如：
+
+```text
+按 ZDS111169/skills 的 references/placement.md：把本仓技能同步到本机 Cursor 用户级 ~/.cursor/skills；
+session-handoff 再按它的 install.md 装 hook（跑 install-hook.ps1），半满规则用 rules 仓 context-half-new-chat.mdc。
+```
+
+`session-handoff` 专用口令见该技能 `references/install.md`。
+
+### 方式 2 · CLI（备选）
 
 需 [GitHub CLI](https://cli.github.com/) ≥ 支持 `gh skill` 的版本，并已 `gh auth login`。
 
 ```bash
-# Cursor（装到用户目录，全局可用）
-gh skill install ZDS111169/skills stormx --agent cursor --scope user
-gh skill install ZDS111169/skills 5w2h  --agent cursor --scope user
-
-# Claude Code
-gh skill install ZDS111169/skills stormx --agent claude-code --scope user
-
-# OpenAI Codex
-gh skill install ZDS111169/skills stormx --agent codex --scope user
-
-# GitHub Copilot
-gh skill install ZDS111169/skills stormx --agent github-copilot --scope user
-
-# Gemini CLI
-gh skill install ZDS111169/skills stormx --agent gemini-cli --scope user
-```
-
-一次装仓内全部 skill：
-
-```bash
+# 用户级（跨 ERP/MES/小程序，推荐默认）
 gh skill install ZDS111169/skills --all --agent cursor --scope user
+
+# 单个
+gh skill install ZDS111169/skills session-handoff --agent cursor --scope user
 ```
+
+其它主机把 `--agent` 换成 `claude-code` / `codex` / `github-copilot` / `gemini-cli` 即可。
 
 > 不要写成 `<ZDS111169>/<skills>`——尖括号只是文档占位符，命令里要写成 `ZDS111169/skills`。
 
-### 方式 B · 手动复制（任何环境）
+### 方式 3 · 手动复制（最后）
 
 1. Download ZIP 或 `git clone https://github.com/ZDS111169/skills.git`
-2. 把 `stormx`、`5w2h` 等文件夹拷到下表对应目录
+2. 把技能夹拷到下表**用户目录**（跨仓流程不要只拷进某一个业务仓）
 3. **新开** Agent 对话（必要时重启客户端）再调用
 
 ---
 
 <h2 id="toc-agents">多 Agent 适配</h2>
 
-同一套 `SKILL.md`；差别只在**落盘目录**。
+同一套 `SKILL.md`；差别只在**落盘目录**。本库默认：**用户级**；项目级仅给「只服务该仓」的技能。
 
-### 用户级（全局，推荐）
+### 用户级（全局，本库默认）
 
 | Agent | `--agent` | 用户目录 |
 | --- | --- | --- |
@@ -155,26 +158,26 @@ gh skill install ZDS111169/skills --all --agent cursor --scope user
 
 Windows 示例（Cursor）：
 
-`C:\Users\<你的用户名>\.cursor\skills\stormx\SKILL.md`
+`C:\Users\<你的用户名>\.cursor\skills\session-handoff\SKILL.md`
 
-### 项目级（跟仓库走、团队共享）
+### 项目级（仅单仓专用 skill）
 
-多数主机（Cursor / Codex / Copilot / Gemini 等）共用：
+多数主机共用：
 
 ```text
 你的项目/
 └── .agents/skills/
-    ├── stormx/
-    └── 5w2h/
+    └── （仅该仓需要的技能夹）
 ```
 
-Claude Code 项目级常用：`.claude/skills/`  
-Cursor 也认：`.cursor/skills/`
+Claude Code：`.claude/skills/` · Cursor 也认：`.cursor/skills/`
 
 ```bash
-# 在项目仓库根目录执行 → 写入当前项目
-gh skill install ZDS111169/skills stormx --agent cursor --scope project
+# 仅当 skill 只服务本仓、且要进 Git 给同事时，在业务仓根目录：
+gh skill install ZDS111169/skills <单仓专用名> --agent cursor --scope project
 ```
+
+**不要**把 session-handoff / change-test-md / batch-family 等跨仓技能只装成 project scope。
 
 ### 国内 / 其它常见主机
 
@@ -217,6 +220,7 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 
 ### 2026-12-19
 
+- 落点约定：跨仓 skill **用户级** Agent 目录；项目级仅单仓专用。安装优先级：**先丢给 Agent**，再 gh，最后手工（`references/placement.md`；install.md / README 已改）
 - `progress-align`：写明对照 `cursor.md`（纲领）与 `AGENTS.md`（Agent 约定）的区别与优先级；MES 无点名时必读 `cursor.md`
 - `session-handoff`：补安装向导 `references/install.md`、多机校准 `references/calibration.md`、一键 `scripts/install-hook.ps1`
 - `local-smoke`：明确 MES 要白天冒烟；端口 5173 / 8000
