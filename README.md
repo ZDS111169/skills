@@ -54,7 +54,8 @@
 | **batch-family** | 同构界面/模块整族改；ERP·MES·小程序·网页·上位机通用 | `批量改` / `批量改此处`；单点用 `单独改` | `/batch-family` |
 | **change-test-md** | 改完先自检，再生成待测项 MD；「于右侧打开」只开待测项；解释在回复或 `_Notes.md` | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
 | **session-handoff** | 50%–70%（约 60%）写交接给收工块；超过 70% 必须特别提醒新开；低于 50% 不出。百分比靠用户级 hook 估算 | 自动；也可说 `会话交接` / `准备新开` | `/session-handoff` |
-| **progress-align** | 改前对照 cursor.md 纲领或 AGENTS.md 约定 + 交接；高风险先问 | `对照进度` / `对照cursor.md` | `/progress-align` |
+| **progress-align** | 改前按口令只对一份：对照进度=交接/阶段进度；对照大纲=cursor.md；对照 A.md=AGENTS.md | `对照进度` / `对照大纲` | `/progress-align` |
+| **problem-retro** | 同题第二次写入业务仓 `docs/问题解决/`（现象、根因、改法、避免再犯）；第三次先写更深复盘再改 | `同题第二次` / `记到问题解决` / `先写复盘再改` | `/problem-retro` |
 | **local-smoke** | 白天本机冒烟：端口、进程、关键页；不改代理、不换端口 | `本机冒烟` / `起停核对` | `/local-smoke` |
 | **cross-repo-align** | ERP/MES/小程序分仓对照差异；只出表，不合仓 | `跨仓对照` / `跨仓对照【主题】` | `/cross-repo-align` |
 | **change-rollback** | 未提交改动的回滚/收口清单；不擅自 hard reset | `本轮回滚清单` / `未提交收口` | `/change-rollback` |
@@ -66,7 +67,8 @@
 | **session-handoff** | `cursor-global/context-half-new-chat.mdc`（不要再贴 user/04） | 半满规则只留这一份；步骤在本技能 |
 | **batch-family** | `user/02-batch-family.md` | 整族改 |
 | **change-test-md** | `user/01-shougong-zijian.md`（可选衔接） | 收工自检后出测试单 |
-| **progress-align** | `user/03` 高风险先问等 | 改前对进度；口令触发本技能 |
+| **progress-align** | `user/03` 高风险先问等 | 对照进度与对照大纲分开；口令触发本技能 |
+| **problem-retro** | `cursor-global/common-rules.mdc` 同题第二次那一行 | 步骤在本技能；第二次落盘，第三次先复盘再改 |
 | **local-smoke** | ERP 固定端口等项目规则 | 白天冒烟；夜间仍用 night-self-check |
 
 ```text
@@ -87,6 +89,8 @@
 ├── progress-align/
 │   ├── SKILL.md
 │   └── references/sources.md
+├── problem-retro/
+│   └── SKILL.md
 ├── local-smoke/
 │   ├── SKILL.md
 │   └── references/ports.md
@@ -103,42 +107,66 @@
 
 <h2 id="toc-install">安装</h2>
 
-**落点怎么选、为何不要全塞进每个业务仓**：见 [references/placement.md](references/placement.md)。
+**放哪：两者分开，按需装。不要两处各放一整套。**
 
-**安装优先级（skill 与 hook 相同）**：① 丢给 Agent → ② `gh skill install` → ③ 手动复制。
+| 这类技能 | 装到哪 |
+| --- | --- |
+| 本仓**现有**技能（交接、整族、测试单、对照进度、对照大纲、复盘、冒烟、回滚、夜间自检等，跟你走、多仓通用） | **Agent 用户级** `~/.cursor/skills/`。本机装一次，打开哪个项目都能用 |
+| 只服务**某一个**业务仓、要跟那个仓的 Git 给同事 | **项目级** 该仓的 `.cursor/skills/`（或 `.agents/skills/`）。本仓目前没有这种技能 |
+
+细表与原因：[references/placement.md](references/placement.md)。
+
+**谁来分：** 分类已经写在上面这张表和 `placement.md` 里。方式 1 是让 Agent **照表执行**，不是让它现场自己决定「这个进用户级、那个进项目」。本仓这一批全部用户级；只有你点名「这个技能只给某一个仓」时才装项目级。
+
+**三种方式都写在下面**（优先级：① 丢给 Agent → ② `gh` → ③ 手工复制）。
 
 ### 方式 1 · 丢给 Agent（推荐）
 
-在对话里直接说，例如：
+Agent 负责拷贝和装 hook，**不改落点**。把下面整段丢给它：
 
 ```text
-按 ZDS111169/skills 的 references/placement.md：把本仓技能同步到本机 Cursor 用户级 ~/.cursor/skills；
-session-handoff 再按它的 install.md 装 hook（跑 install-hook.ps1），半满规则用 rules 仓 context-half-new-chat.mdc。
+按 ZDS111169/skills 的 references/placement.md：
+本仓现有技能全部装到本机用户级 ~/.cursor/skills/，不要拷进 ERP / MES / 小程序项目。
+session-handoff 再按它的 install.md 装 hook（install-hook.ps1），半满规则用 rules 仓的 context-half-new-chat.mdc。
+只有我点名「这个技能只给某一个仓」时，才装到那个仓的项目级 .cursor/skills/。
 ```
 
-`session-handoff` 专用口令见该技能 `references/install.md`。
+`session-handoff` 的逐步验收见该技能 `references/install.md`。
 
 ### 方式 2 · CLI（备选）
 
-需 [GitHub CLI](https://cli.github.com/) ≥ 支持 `gh skill` 的版本，并已 `gh auth login`。
+Agent 不方便执行时用。需 [GitHub CLI](https://cli.github.com/) 支持 `gh skill`，并已 `gh auth login`。
+
+默认用户级（本仓现有技能用这条）：
 
 ```bash
-# 用户级（跨 ERP/MES/小程序，推荐默认）
 gh skill install ZDS111169/skills --all --agent cursor --scope user
 
-# 单个
+# 只装一个，仍然是用户级
 gh skill install ZDS111169/skills session-handoff --agent cursor --scope user
 ```
 
-其它主机把 `--agent` 换成 `claude-code` / `codex` / `github-copilot` / `gemini-cli` 即可。
+只有点名的单仓技能，才到**那个业务仓的根目录**执行，并且改 scope：
+
+```bash
+gh skill install ZDS111169/skills <单仓专用名> --agent cursor --scope project
+```
+
+其它主机把 `--agent` 换成 `claude-code` / `codex` / `github-copilot` / `gemini-cli`。不要把本仓现有跨仓技能装成 `--scope project`。
 
 > 不要写成 `<ZDS111169>/<skills>`——尖括号只是文档占位符，命令里要写成 `ZDS111169/skills`。
 
 ### 方式 3 · 手动复制（最后）
 
-1. Download ZIP 或 `git clone https://github.com/ZDS111169/skills.git`
-2. 把技能夹拷到下表**用户目录**（跨仓流程不要只拷进某一个业务仓）
-3. **新开** Agent 对话（必要时重启客户端）再调用
+没有 Agent、也没有 `gh` 时：
+
+1. Download ZIP，或 `git clone https://github.com/ZDS111169/skills.git`
+2. 本仓现有技能夹拷到用户级：`~/.cursor/skills/<技能名>/`（Windows：`%USERPROFILE%\.cursor\skills\<技能名>\`）
+3. 不要再往每个 ERP / MES / 小程序仓拷一份
+4. 将来某个技能被标成「只给某一个仓」时，只把那一个夹拷进该仓 `.cursor/skills/<技能名>/`
+5. **新开**对话（必要时重启客户端）后再用
+
+hook 的手工步骤在 `session-handoff/references/install.md` 方式 3。
 
 ---
 
@@ -194,12 +222,12 @@ gh skill install ZDS111169/skills <单仓专用名> --agent cursor --scope proje
 
 | 场景  | 做法  |
 | --- | --- |
-| 手动挂上 | 聊天里输入 `/stormx`、`/5w2h`、`/night-self-check`、`/author-skill`、`/batch-family`、`/change-test-md`、`/session-handoff` |
-| 口令  | 用上表里的整句。夜间检查请说「夜间自检」。白天起停说「本机冒烟」「起停核对」。改前说「对照进度」。分仓差异说「跨仓对照【主题】」。未提交收口说「本轮回滚清单」。整族改说「批量改」；出测试单说「生成测试md」；「于右侧打开」只开待测项。半满交接说「会话交接」 |
+| 手动挂上 | 聊天里输入 `/stormx`、`/5w2h`、`/night-self-check`、`/author-skill`、`/batch-family`、`/change-test-md`、`/session-handoff`、`/progress-align`、`/problem-retro` |
+| 口令  | 用上表里的整句。夜间检查请说「夜间自检」。白天起停说「本机冒烟」「起停核对」。看本窗做到哪说「对照进度」；看产品纲领说「对照大纲」。同题第二次说「记到问题解决」。分仓差异说「跨仓对照【主题】」。未提交收口说「本轮回滚清单」。整族改说「批量改」；出测试单说「生成测试md」；「于右侧打开」只开待测项。半满交接说「会话交接」 |
 | 改完 skill | 新开对话；仍不生效再重启客户端 |
 | Rules | 见姊妹仓 [`ZDS111169/rules`](https://github.com/ZDS111169/rules)；拷回本机后生效 |
 
-`stormx`、`5w2h` 设了 `disable-model-invocation: true`，闲聊不会自动挂上，用斜杠或口令。`night-self-check`、`author-skill`、`batch-family`、`change-test-md`、`progress-align`、`local-smoke`、`cross-repo-align`、`change-rollback` 靠窄口令命中。`session-handoff` 在 50%–70%（约 60%）时执行；超过 70% 必须特别提醒新开。也可用 `/session-handoff`。
+`stormx`、`5w2h` 设了 `disable-model-invocation: true`，闲聊不会自动挂上，用斜杠或口令。`night-self-check`、`author-skill`、`batch-family`、`change-test-md`、`progress-align`、`problem-retro`、`local-smoke`、`cross-repo-align`、`change-rollback` 靠窄口令命中。`problem-retro` 在同题第二次、第三次时也要读。`session-handoff` 在 50%–70%（约 60%）时执行；超过 70% 必须特别提醒新开。也可用 `/session-handoff`。
 
 ---
 
@@ -220,8 +248,10 @@ gh skill install ZDS111169/skills <单仓专用名> --agent cursor --scope proje
 
 ### 2026-12-19
 
+- 安装说明写明：本仓现有技能全部用户级，项目级按需另装；方式 1 照 `placement.md` 执行，不由 Agent 现场重分；方式 2（`gh --scope user` / 点名才 `--scope project`）和方式 3（手工拷到用户目录）都写在 README
+- 新增 `problem-retro`：同题第二次写入业务仓 `docs/问题解决/`；第三次先写更深复盘再改。Git 仓与用户级各一份
+- `progress-align`：`对照进度` 只读交接/阶段进度；`对照大纲` 只读根目录 `cursor.md`；`对照 A.md` 只读 `AGENTS.md`。三句不混读
 - 落点约定：跨仓 skill **用户级** Agent 目录；项目级仅单仓专用。安装优先级：**先丢给 Agent**，再 gh，最后手工（`references/placement.md`；install.md / README 已改）
-- `progress-align`：写明对照 `cursor.md`（纲领）与 `AGENTS.md`（Agent 约定）的区别与优先级；MES 无点名时必读 `cursor.md`
 - `session-handoff`：补安装向导 `references/install.md`、多机校准 `references/calibration.md`、一键 `scripts/install-hook.ps1`
 - `local-smoke`：明确 MES 要白天冒烟；端口 5173 / 8000
 - 新增 `progress-align`、`local-smoke`、`cross-repo-align`、`change-rollback`（对照进度 / 白天冒烟 / 跨仓对照 / 未提交收口）

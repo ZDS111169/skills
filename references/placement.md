@@ -12,7 +12,7 @@
 
 | 放法 | 适合 | 代价 |
 | --- | --- | --- |
-| 用户级 `~/.cursor/skills/` | session-handoff、change-test-md、batch-family、progress-align、local-smoke、change-rollback、night-self-check、author-skill | 本机一次；所有打开的仓都能用 |
+| 用户级 `~/.cursor/skills/` | session-handoff、change-test-md、batch-family、progress-align、problem-retro、local-smoke、change-rollback、night-self-check、author-skill | 本机一次；所有打开的仓都能用 |
 | 项目级 `.agents/skills/` | 只服务该仓的流程（例：某 MES 专属验收戏本） | 进 Git、团队一致；**每个仓一份**，易漂移、占每仓上下文索引 |
 | 两个都拷同一套 | 几乎不适合 | 双份维护、口令撞车、改一处漏一处 |
 
@@ -23,7 +23,7 @@
 | Skill | 建议 | 理由 |
 | --- | --- | --- |
 | session-handoff + hook | **用户级** | hook 本身就是用户级；半满对所有项目生效 |
-| change-test-md / batch-family / progress-align / local-smoke / cross-repo-align / change-rollback | **用户级** | 多仓通用 |
+| change-test-md / batch-family / progress-align / problem-retro / local-smoke / cross-repo-align / change-rollback | **用户级** | 多仓通用。problem-retro 的记录写在**当前业务仓** `docs/问题解决/`，技能本身仍放用户级 |
 | night-self-check | **用户级** | 计划任务挂本机用户 |
 | stormx / 5w2h / author-skill | **用户级**（默认） | 个人/团队方法论；若某产品仓强制全员同版调研流程，可再项目级拷一份 |
 | 将来「仅 MES 对标戏本」类 | **项目级** mes-workbench | 跟仓走、给 MES 同事 |
@@ -44,7 +44,7 @@
 把 skills 仓里 progress-align、local-smoke、cross-repo-align、change-rollback 同步到 ~/.cursor/skills，用户级。
 ```
 
-Agent 应：读本仓对应 `SKILL.md` / `references/install.md` → 拷到用户目录或跑脚本 → 回报路径与验收项。
+Agent **照上面的落点表执行，不自己重分**。本仓现有技能拷到用户级 `~/.cursor/skills/`；只有表上写「项目级」、或用户点名「只给某一个仓」的那一个，才拷进该仓 `.cursor/skills/`。然后回报路径与验收项。
 
 ### 方式 2 · CLI（备选）
 
