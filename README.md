@@ -54,7 +54,7 @@
 | **batch-family** | 同构界面/模块整族改；ERP·MES·小程序·网页·上位机通用 | `批量改` / `批量改此处`；单点用 `单独改` | `/batch-family` |
 | **change-test-md** | 改完先自检，再生成待测项 MD；「于右侧打开」只开待测项；解释在回复或 `_Notes.md` | `生成测试md` / `于右侧打开` / `测试项清单` | `/change-test-md` |
 | **session-handoff** | 50%–70%（约 60%）写交接给收工块；超过 70% 必须特别提醒新开；低于 50% 不出。百分比靠用户级 hook 估算 | 自动；也可说 `会话交接` / `准备新开` | `/session-handoff` |
-| **progress-align** | 改业务前对照进度/交接，划定可改范围；高风险先问 | `对照进度` / `先对进度再改` | `/progress-align` |
+| **progress-align** | 改前对照 cursor.md 纲领或 AGENTS.md 约定 + 交接；高风险先问 | `对照进度` / `对照cursor.md` | `/progress-align` |
 | **local-smoke** | 白天本机冒烟：端口、进程、关键页；不改代理、不换端口 | `本机冒烟` / `起停核对` | `/local-smoke` |
 | **cross-repo-align** | ERP/MES/小程序分仓对照差异；只出表，不合仓 | `跨仓对照` / `跨仓对照【主题】` | `/cross-repo-align` |
 | **change-rollback** | 未提交改动的回滚/收口清单；不擅自 hard reset | `本轮回滚清单` / `未提交收口` | `/change-rollback` |
@@ -79,16 +79,18 @@
 ├── batch-family/
 ├── change-test-md/
 ├── session-handoff/
+│   ├── scripts/context-guard.js
+│   ├── scripts/install-hook.ps1
+│   └── references/install.md + calibration.md
 ├── progress-align/
-│   └── SKILL.md
+│   ├── SKILL.md
+│   └── references/sources.md
 ├── local-smoke/
 │   ├── SKILL.md
-│   └── references/
-│       └── ports.md
+│   └── references/ports.md
 ├── cross-repo-align/
 │   ├── SKILL.md
-│   └── references/
-│       └── repo-map.md
+│   └── references/repo-map.md
 └── change-rollback/
     └── SKILL.md
 ```
@@ -215,6 +217,9 @@ gh skill install ZDS111169/skills stormx --agent cursor --scope project
 
 ### 2026-12-19
 
+- `progress-align`：写明对照 `cursor.md`（纲领）与 `AGENTS.md`（Agent 约定）的区别与优先级；MES 无点名时必读 `cursor.md`
+- `session-handoff`：补安装向导 `references/install.md`、多机校准 `references/calibration.md`、一键 `scripts/install-hook.ps1`
+- `local-smoke`：明确 MES 要白天冒烟；端口 5173 / 8000
 - 新增 `progress-align`、`local-smoke`、`cross-repo-align`、`change-rollback`（对照进度 / 白天冒烟 / 跨仓对照 / 未提交收口）
 - `change-test-md`：「于右侧打开」只针对待测项 `*_TestCases.md`；解释项写在 Agent 回复正文，多了再单开 `*_Notes.md`，禁止塞进待测项文件，也不默认右侧打开解释文件
 

@@ -36,25 +36,28 @@ Agent 自己看不到上下文百分比。百分比由用户级 hook `context-gu
 | --- | --- |
 | `assets/handoff-template.md` | 新建交接 md 时复制为骨架 |
 | `scripts/context-guard.js` | 估算上下文百分比并发「[上下文提醒]」，装到 `~/.cursor/hooks/` |
-| `assets/hooks.json` | 用户级 hook 配置，装到 `~/.cursor/hooks.json` |
+| `scripts/install-hook.ps1` | 新电脑/同事安装时**执行**；合并 hooks.json |
+| `assets/hooks.json` | 用户级 hook 配置模板 |
+| `references/install.md` | 安装向导、验收清单、故障；装机或给人讲怎么装时读 |
+| `references/calibration.md` | 多机校准、换 Context 档位、提醒不准时读 |
 
 ## 安装 hook（每台机一次）
 
-1. 复制 `scripts/context-guard.js` 到 `%USERPROFILE%\.cursor\hooks\context-guard.js`。
-2. 复制 `assets/hooks.json` 到 `%USERPROFILE%\.cursor\hooks.json`（已有 hooks.json 时合并，不要覆盖别的 hook）。
-3. 需要本机有 `node`。Cursor 会自动重载 hooks.json；不生效就重启 Cursor，并在设置 → Hooks 查看。
+完整步骤与验收见 [references/install.md](references/install.md)。最短路径：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.cursor\skills\session-handoff\scripts\install-hook.ps1"
+```
+
+需要本机有 `node`。装完重开 Cursor 或看 Settings → Hooks。常驻规则用 `context-half-new-chat.mdc`，不要再贴一份 User Rules 半满长文。
 
 hook 的行为：
 
 - `postToolUse`：每次工具调用后估算，首次越过 50% 或 70% 时把提醒注入当前回合。
 - `stop`：本轮结束时若在区间内却没给收工块，或超过 70% 却没写「请新开窗口」，自动补发一条提醒（每档每对话一次）。
-- `preCompact`：Cursor 自动压缩前，直接给用户显示真实百分比并提示新开；同时用这次的真实 token 数自动校准（见下）。
+- `preCompact`：Cursor 自动压缩前，直接给用户显示真实百分比并提示新开；同时用这次的真实 token 数自动校准。
 
-估算公式：34K 固定前缀 + 对话记录（transcript）每字节约 0.9 token，用两条真实对话（94%、77%）校准，误差约 1–2 个百分点。
-
-窗口大小按顺序取：hook 收到的 `context` 参数（如 `1m`）→ 压缩时记下的实测窗口 → Auto（模型名 `default`）按 300K → 其它模型按 256K（宁早勿晚）。
-
-自动校准：每条对话**第一次**压缩时，用真实 token 数反推「每字节 token」比例，按模型与旧值取平均。窗口大小、比例、hook 收到的模型参数、最近 20 次校准记录都存在 `%USERPROFILE%\.cursor\hooks\state\context-guard\models.json`，提醒不准时先看这里。测试时设环境变量 `CONTEXT_GUARD_STATE_DIR` 指向临时目录，不要写进真实校准文件。
+估算与多机校准细节见 [references/calibration.md](references/calibration.md)。摘要：34K 前缀 + transcript×比例；窗口优先用 hook 的 `context` 参数；状态在 `%USERPROFILE%\.cursor\hooks\state\context-guard\`；**换机勿盲目拷 models.json**。
 
 ## 步骤
 
