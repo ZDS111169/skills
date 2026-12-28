@@ -56,7 +56,7 @@
 | **session-handoff** | 50%–70%（约 60%）写交接给收工块；超过 70% 必须特别提醒新开；低于 50% 不出。百分比靠用户级 hook 估算 | 自动；也可说 `会话交接` / `准备新开` | `/session-handoff` |
 | **progress-align** | 改前按口令只对一份：对照进度=交接/阶段进度；对照大纲=cursor.md；对照 A.md=AGENTS.md | `对照进度` / `对照大纲` | `/progress-align` |
 | **problem-retro** | 同题第二次写入业务仓 `docs/问题解决/`（现象、根因、改法、避免再犯）；第三次先写更深复盘再改 | `同题第二次` / `记到问题解决` / `先写复盘再改` | `/problem-retro` |
-| **local-smoke** | 白天本机冒烟：端口、进程、关键页；不改代理、不换端口 | `本机冒烟` / `起停核对` | `/local-smoke` |
+| **local-smoke** | 白天本机冒烟：端口、进程、关键页；MES 本机 5173/8002；不改代理、不换端口 | `本机冒烟` / `起停核对` | `/local-smoke` |
 | **cross-repo-align** | ERP/MES/小程序分仓对照差异；只出表，不合仓 | `跨仓对照` / `跨仓对照【主题】` | `/cross-repo-align` |
 | **change-rollback** | 未提交改动的回滚/收口清单；不擅自 hard reset | `本轮回滚清单` / `未提交收口` | `/change-rollback` |
 
@@ -246,6 +246,14 @@ gh skill install ZDS111169/skills <单仓专用名> --agent cursor --scope proje
 
 ## 更新日志
 
+### 2026-12-28
+
+- `change-test-md`：生成新待测项时，把旧单未打勾（`- [ ]`）的条目整段结转到新项前面；已打勾的不结转。用户说「不要结转」「只出本轮」时跳过
+
+### 2026-12-25
+
+- `local-smoke`：澄序 MES 本机后端改为 **8002**（`start.bat` / Vite 代理）；Docker/发布仍为 8000。勿把本机冒烟写成 8000
+
 ### 2026-12-19
 
 - 安装说明写明：本仓现有技能全部用户级，项目级按需另装；方式 1 照 `placement.md` 执行，不由 Agent 现场重分；方式 2（`gh --scope user` / 点名才 `--scope project`）和方式 3（手工拷到用户目录）都写在 README
@@ -253,7 +261,7 @@ gh skill install ZDS111169/skills <单仓专用名> --agent cursor --scope proje
 - `progress-align`：`对照进度` 只读交接/阶段进度；`对照大纲` 只读根目录 `cursor.md`；`对照 A.md` 只读 `AGENTS.md`。三句不混读
 - 落点约定：跨仓 skill **用户级** Agent 目录；项目级仅单仓专用。安装优先级：**先丢给 Agent**，再 gh，最后手工（`references/placement.md`；install.md / README 已改）
 - `session-handoff`：补安装向导 `references/install.md`、多机校准 `references/calibration.md`、一键 `scripts/install-hook.ps1`
-- `local-smoke`：明确 MES 要白天冒烟；端口 5173 / 8000
+- `local-smoke`：明确 MES 要白天冒烟；当时文档写 5173 / 8000（2026-12-25 已改为本机 8002、Docker 8000）
 - 新增 `progress-align`、`local-smoke`、`cross-repo-align`、`change-rollback`（对照进度 / 白天冒烟 / 跨仓对照 / 未提交收口）
 - `change-test-md`：「于右侧打开」只针对待测项 `*_TestCases.md`；解释项写在 Agent 回复正文，多了再单开 `*_Notes.md`，禁止塞进待测项文件，也不默认右侧打开解释文件
 
